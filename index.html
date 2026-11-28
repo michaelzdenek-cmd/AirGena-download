@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirGena – Download</title>
+<meta name="description" content="AirGena – prohlížeč rodokmenů GEDCOM pro Windows, macOS, Android a Linux. Stáhněte si nejnovější verzi zdarma.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232e6b3f'/%3E%3Cg stroke='%23fff' stroke-width='3' stroke-linecap='round' fill='none'%3E%3Cpath d='M32 50V40M32 40L20 30M32 40L44 30M20 30L14 18M20 30L26 18M44 30L38 18M44 30L50 18'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='50' r='5'/%3E%3Ccircle cx='20' cy='30' r='4'/%3E%3Ccircle cx='44' cy='30' r='4'/%3E%3Ccircle cx='14' cy='18' r='3.5'/%3E%3Ccircle cx='26' cy='18' r='3.5'/%3E%3Ccircle cx='38' cy='18' r='3.5'/%3E%3Ccircle cx='50' cy='18' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --surface-2: #eef1ec;
+    --text: #1c2420;
+    --muted: #5a665f;
+    --border: #dde2da;
+    --accent: #2e6b3f;
+    --accent-hover: #255833;
+    --accent-ink: #ffffff;
+    --accent-soft: #e3efe6;
+    --warn-soft: #fbf3df;
+    --warn-ink: #6b5212;
+    --radius: 14px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111513;
+      --surface: #1a201c;
+      --surface-2: #222a25;
+      --text: #e6ece8;
+      --muted: #9ba79f;
+      --border: #2d3631;
+      --accent: #74c08a;
+      --accent-hover: #8bd09f;
+      --accent-ink: #0c1a10;
+      --accent-soft: #1f3326;
+      --warn-soft: #2e2814;
+      --warn-ink: #e7cf8c;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+  .logo { width: 56px; height: 56px; flex: none; }
+  .logo rect { fill: var(--accent); }
+  .logo .l { stroke: var(--accent-ink); }
+  .logo .n { fill: var(--accent-ink); }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  .tagline { margin: 2px 0 0; color: var(--muted); }
+  .version { margin: 20px 0 24px; color: var(--muted); font-size: 15px; }
+  .version strong { color: var(--text); }
+
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .chip {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 8px 10px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); color: var(--text);
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .chip svg { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .chip:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .eyebrow { margin: 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .card h3 { font-size: 24px; margin: 2px 0 2px; }
+  .req { margin: 0 0 18px; color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .dl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 52px; padding: 12px 22px; border-radius: 12px;
+    background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+    font-weight: 700; font-size: 17px; text-decoration: none;
+  }
+  .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn.secondary { background: transparent; color: var(--accent); }
+  .btn.secondary:hover { background: var(--accent-soft); }
+  .meta { font-size: 14px; color: var(--muted); padding-left: 2px; overflow-wrap: anywhere; }
+  .hint { margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+  .note { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--warn-ink); font-size: 15px; }
+  .howto { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .howto h4 { margin: 0 0 8px; font-size: 16px; }
+  .howto ol { margin: 0; padding-left: 22px; }
+  .howto li { margin: 6px 0; }
+  .howto b { font-weight: 650; }
+  details.sha { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  details.sha summary { cursor: pointer; }
+  details.sha code { display: block; margin-top: 6px; font-size: 12.5px; overflow-wrap: anywhere; }
+
+  ul.notes { margin: 0; padding-left: 22px; }
+  ul.notes li { margin: 6px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+  td.size { white-space: nowrap; color: var(--muted); text-align: right; }
+  td a { font-weight: 600; overflow-wrap: anywhere; }
+  td small { display: block; color: var(--muted); }
+
+  footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 520px) {
+    .wrap { padding-top: 20px; }
+    h1 { font-size: 25px; }
+    .logo { width: 48px; height: 48px; }
+    .chips { grid-template-columns: repeat(2, 1fr); }
+    .card { padding: 18px; }
+    .buttons, .dl, .btn { width: 100%; }
+    th.req-col, td.req-col { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14"/>
+      <path class="l" d="M32 50V40M32 40L20 30M32 40L44 30M20 30L14 18M20 30L26 18M44 30L38 18M44 30L50 18" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g class="n"><circle cx="32" cy="50" r="5"/><circle cx="20" cy="30" r="4"/><circle cx="44" cy="30" r="4"/><circle cx="14" cy="18" r="3.5"/><circle cx="26" cy="18" r="3.5"/><circle cx="38" cy="18" r="3.5"/><circle cx="50" cy="18" r="3.5"/></g>
+    </svg>
+    <div>
+      <h1>AirGena – Download</h1>
+      <p class="tagline">Prohlížeč rodokmenů GEDCOM pro Windows, macOS a Android. Zdarma, bez instalace dalších programů.</p>
+    </div>
+  </header>
+
+  <p class="version" id="version">Nejnovější verze</p>
+
+  <div id="picker" hidden>
+    <div class="chips" role="group" aria-label="Systém">
+      <button type="button" class="chip" data-os="windows" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Windows</button>
+      <button type="button" class="chip" data-os="mac" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>macOS</button>
+      <button type="button" class="chip" data-os="android" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Android</button>
+      <button type="button" class="chip" data-os="linux" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>Linux</button>
+    </div>
+    <section class="card" id="hero" aria-live="polite"></section>
+  </div>
+
+  <section id="notes-section" hidden>
+    <h2 id="notes-title">Co je nového</h2>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <section>
+    <h2>Všechny soubory</h2>
+    <table>
+      <thead><tr><th>Soubor</th><th class="req-col">Systém</th><th style="text-align:right">Velikost</th></tr></thead>
+      <tbody id="files">
+        <tr data-file="AirGena-win-x64.exe"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-win-x64.exe">AirGena-win-x64.exe</a><small>Windows</small></td><td class="req-col">Windows 10 a 11 (64bitové)</td><td class="size"></td></tr>
+        <tr data-file="AirGena-osx-arm64.dmg"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-osx-arm64.dmg">AirGena-osx-arm64.dmg</a><small>macOS, čip Apple</small></td><td class="req-col">macOS 12 a novější, Mac s čipem Apple (M1 a novější)</td><td class="size"></td></tr>
+        <tr data-file="AirGena-osx-x64.dmg"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-osx-x64.dmg">AirGena-osx-x64.dmg</a><small>macOS, Intel</small></td><td class="req-col">macOS 12 a novější, Mac s procesorem Intel</td><td class="size"></td></tr>
+        <tr data-file="AirGena-android.apk"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-android.apk">AirGena-android.apk</a><small>Android</small></td><td class="req-col">Android 7.0 a novější</td><td class="size"></td></tr>
+        <tr data-file="AirGena-linux-x64.tar.gz"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-linux-x64.tar.gz">AirGena-linux-x64.tar.gz</a><small>Linux</small></td><td class="req-col">Linux (64bitový, x86-64)</td><td class="size"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>AirGena je zdarma. Balíčky zatím nejsou podepsané certifikátem, proto Windows, macOS i Android při první instalaci varují. Postup je v návodu u každého systému.</p>
+    <p><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases">Starší verze</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var REPO = 'michaelzdenek-cmd/AirGena-download';
+  var PAGE = location.origin + location.pathname;
+
+  var OS = {
+    windows: {
+      label: 'Windows', device: 'počítač', req: 'Windows 10 a 11 (64bitové)',
+      variants: [{ file: 'AirGena-win-x64.exe', label: 'Stáhnout pro Windows' }],
+      steps: [
+        'Stáhněte soubor a spusťte ho dvojklikem. Instalace není potřeba, aplikaci si můžete uložit kamkoli, třeba na plochu.',
+        'Windows může ukázat hlášení <b>„Systém Windows ochránil váš počítač“</b>, protože aplikace zatím není podepsaná. Klikněte na <b>Další informace</b> a pak <b>Přesto spustit</b>.',
+        'Soubor GEDCOM otevřete v aplikaci, nebo ho přetáhněte na ikonu AirGena.'
+      ]
+    },
+    mac: {
+      label: 'macOS', device: 'Mac', req: 'macOS 12 a novější',
+      variants: [
+        { file: 'AirGena-osx-arm64.dmg', arch: 'arm64', label: 'Mac s čipem Apple', sub: 'M1 a novější' },
+        { file: 'AirGena-osx-x64.dmg', arch: 'x64', label: 'Mac s procesorem Intel', sub: 'starší Macy' }
+      ],
+      hint: 'Nevíte, jaký máte Mac? V nabídce Apple zvolte <b>O tomto Macu</b>: u položky <b>Čip</b> je „Apple M…“, u starších Maců je místo ní <b>Procesor</b> „Intel…“.',
+      steps: [
+        'Otevřete stažený soubor .dmg a přetáhněte AirGena do složky <b>Aplikace</b>.',
+        'Při prvním spuštění macOS aplikaci zablokuje, protože zatím není ověřená u Applu. Otevřete <b>Nastavení systému → Soukromí a zabezpečení</b>, sjeďte dolů a u hlášky o AirGena klikněte na <b>Přesto otevřít</b>.',
+        'Potom už se AirGena spouští normálně z Aplikací nebo z Launchpadu.'
+      ]
+    },
+    android: {
+      label: 'Android', device: 'telefon', req: 'Android 7.0 a novější',
+      variants: [{ file: 'AirGena-android.apk', label: 'Stáhnout pro Android' }],
+      steps: [
+        'Stáhněte soubor v telefonu a otevřete ho z oznámení o stažení nebo ze složky Stažené soubory.',
+        'Android se zeptá, jestli povolit instalaci z tohoto zdroje (např. z prohlížeče Chrome). Povolte ji a klepněte na <b>Instalovat</b>.',
+        'Pokud Google Play Protect varuje před neznámou aplikací, zvolte <b>Přesto nainstalovat</b>. AirGena zatím není v Google Play.',
+        'Když instalace nové verze přes starší selže, starší verzi nejdřív odinstalujte.'
+      ]
+    },
+    linux: {
+      label: 'Linux', device: 'počítač', req: 'Linux (64bitový, x86-64)',
+      variants: [{ file: 'AirGena-linux-x64.tar.gz', label: 'Stáhnout pro Linux' }],
+      steps: [
+        'Rozbalte archiv, vznikne složka <b>AirGena</b>.',
+        'Spusťte v ní soubor <b>AirGena</b> (v terminálu <code>./AirGena</code>).'
+      ]
+    }
+  };
+
+  var DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+
+  var data = null;            // latest.json
+  var detected = detectOs();  // windows | mac | android | linux | ios | null
+  var macArch = 'arm64';
+  var current = null;
+
+  function detectOs() {
+    var ua = navigator.userAgent || '';
+    var uad = navigator.userAgentData;
+    var plat = (uad && uad.platform) || navigator.platform || '';
+    if (/android/i.test(ua) || /android/i.test(plat)) return 'android';
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Win/i.test(plat) || /Windows/i.test(ua)) return 'windows';
+    if (/Mac/i.test(plat) || /Mac OS X|Macintosh/i.test(ua)) return 'mac';
+    if (/CrOS/i.test(ua)) return null;
+    if (/Linux/i.test(plat) || /Linux|X11/i.test(ua)) return 'linux';
+    return null;
+  }
+
+  // Čip Apple, nebo Intel? Chromium řekne architekturu přímo, jinde pomůže název grafiky.
+  // Když se to nepozná, nabídne se čip Apple (všechny nové Macy) a Intel jako druhé tlačítko.
+  function detectMacArch() {
+    var guess = 'arm64';
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+      var r = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+      if (/Apple M\d/i.test(r)) guess = 'arm64';
+      else if (/Intel|AMD|Radeon|NVIDIA/i.test(r)) guess = 'x64';
+    } catch (e) { /* bez WebGL */ }
+    var uad = navigator.userAgentData;
+    if (uad && uad.getHighEntropyValues) {
+      return uad.getHighEntropyValues(['architecture']).then(function (v) {
+        if (v.architecture === 'arm') return 'arm64';
+        if (v.architecture === 'x86') return 'x64';
+        return guess;
+      }, function () { return guess; });
+    }
+    return Promise.resolve(guess);
+  }
+
+  function url(file) {
+    return data
+      ? 'https://github.com/' + REPO + '/releases/download/' + encodeURIComponent(data.tag) + '/' + file
+      : 'https://github.com/' + REPO + '/releases/latest/download/' + file;
+  }
+
+  function size(file) {
+    var f = data && data.files && data.files[file];
+    if (!f) return '';
+    var mb = f.size / 1048576;
+    return (mb >= 10 ? Math.round(mb) : mb.toFixed(1).replace('.', ',')) + ' MB';
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function czDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? (+m[3]) + '. ' + (+m[2]) + '. ' + m[1] : '';
+  }
+
+  function render(os, manual) {
+    current = os;
+    var hero = document.getElementById('hero');
+    document.querySelectorAll('.chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-os') === os));
+    });
+
+    if (!os || !OS[os]) {
+      hero.innerHTML = detected === 'ios'
+        ? '<p class="eyebrow">iPhone a iPad</p><h3>Pro iOS zatím AirGena není</h3><p class="req">Stáhněte si ji do počítače s Windows nebo macOS, nebo do telefonu s Androidem. Systém vyberte nahoře.</p>'
+        : '<p class="eyebrow">Stažení</p><h3>Vyberte svůj systém</h3><p class="req">Klepněte nahoře na Windows, macOS, Android nebo Linux.</p>';
+      return;
+    }
+
+    var p = OS[os];
+    var version = data ? ' ' + esc(data.version) : '';
+    var eyebrow = manual ? 'Vybraný systém' : 'Doporučeno pro váš ' + p.device;
+    var variants = p.variants.slice();
+    if (os === 'mac') {
+      variants.sort(function (a, b) { return (a.arch === macArch ? 0 : 1) - (b.arch === macArch ? 0 : 1); });
+    }
+
+    var html = '<p class="eyebrow">' + eyebrow + '</p><h3>' + p.label + '</h3><p class="req">' + p.req + '</p><div class="buttons">';
+    variants.forEach(function (v, i) {
+      var label = os === 'mac' ? 'Stáhnout pro ' + v.label : v.label;
+      var meta = esc(v.file) + (size(v.file) ? ' · ' + size(v.file) : '') + (v.sub ? ' · ' + v.sub : '');
+      html += '<div class="dl"><a class="btn' + (i > 0 ? ' secondary' : '') + '" href="' + url(v.file) + '">' +
+        DOWNLOAD_ICON + '<span>' + label + version + '</span></a><span class="meta">' + meta + '</span></div>';
+    });
+    html += '</div>';
+    if (p.hint) html += '<p class="hint">' + p.hint + '</p>';
+    if (os === 'android' && detected && detected !== 'android') {
+      html += '<p class="note">Instalujete do telefonu? Otevřete tuto stránku přímo v něm: <b>' + esc(PAGE.replace(/^https?:\/\//, '')) + '#android</b></p>';
+    } else if (os !== 'android' && detected === 'android') {
+      html += '<p class="note">Tento soubor je pro počítač. Pro telefon zvolte nahoře Android.</p>';
+    }
+    html += '<div class="howto"><h4>Jak nainstalovat</h4><ol>' +
+      p.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>';
+
+    var shas = variants.filter(function (v) { return data && data.files && data.files[v.file]; });
+    if (shas.length) {
+      html += '<details class="sha"><summary>Kontrolní součet SHA-256</summary>' +
+        shas.map(function (v) { return '<code>' + esc(v.file) + '<br>' + esc(data.files[v.file].sha256) + '</code>'; }).join('') +
+        '</details>';
+    }
+    hero.innerHTML = html;
+  }
+
+  function renderData() {
+    if (!data) return;
+    var d = czDate(data.date);
+    document.getElementById('version').innerHTML =
+      'Nejnovější verze <strong>' + esc(data.version) + '</strong>' + (d ? ' · vydána ' + d : '');
+    document.querySelectorAll('#files tr[data-file]').forEach(function (tr) {
+      var file = tr.getAttribute('data-file');
+      tr.querySelector('a').href = url(file);
+      tr.querySelector('.size').textContent = size(file);
+    });
+    if (data.notes && data.notes.length) {
+      document.getElementById('notes-title').textContent = 'Co je nového ve verzi ' + data.version;
+      var ul = document.getElementById('notes');
+      ul.textContent = '';
+      data.notes.forEach(function (n) {
+        var li = document.createElement('li');
+        li.textContent = n;
+        ul.appendChild(li);
+      });
+      document.getElementById('notes-section').hidden = false;
+    }
+  }
+
+  function fromHash() {
+    var h = location.hash.replace('#', '').toLowerCase();
+    return OS[h] ? h : null;
+  }
+
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var os = b.getAttribute('data-os');
+      render(os, os !== detected);
+      if (history.replaceState) history.replaceState(null, '', '#' + os);
+    });
+  });
+  window.addEventListener('hashchange', function () {
+    var h = fromHash();
+    if (h && h !== current) render(h, h !== detected);
+  });
+
+  document.getElementById('picker').hidden = false;
+  var initial = fromHash() || (OS[detected] ? detected : null);
+  render(initial, initial !== null && initial !== detected);
+
+  if (detected === 'mac') {
+    detectMacArch().then(function (a) { macArch = a; if (current === 'mac') render('mac', current !== detected); });
+  }
+
+  fetch('latest.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) { data = j; renderData(); render(current, current !== null && current !== detected); })
+    .catch(function () { /* bez latest.json vedou odkazy na poslední vydání na GitHubu */ });
+})();
+</script>
+</body>
+</html>

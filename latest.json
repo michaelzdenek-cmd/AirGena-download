@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "date": "2026-11-28",
+  "repo": "michaelzdenek-cmd/AirGena-download",
+  "notes": [
+    "Filtr osob a sňatků podle jména, místa a let se seznamem nalezených.",
+    "Obrázek stromu předků přímo v aplikaci: až 12 generací, se sourozenci, s listím nebo korunou a dalšími generacemi „v nebi“.",
+    "Podrobný detail osoby a sňatku se zdroji, webovými odkazy a uloženými výřezy dokumentů.",
+    "Rozsah rodokmenu (všichni předci, otcovská nebo mateřská linie), světlý a tmavý motiv a barevná schémata.",
+    "Uložení zobrazených osob jako nový soubor GEDCOM, export obrázku PNG/JPG a tisk s náhledem, i plakát na 2 nebo 4 listy A4.",
+    "Nová horní lišta s plovoucím ovládáním na plátně, na telefonu spodní navigace."
+  ],
+  "files": {
+    "AirGena-win-x64.exe": {
+      "platform": "windows",
+      "requirement": "Windows 10 a 11 (64bitové)",
+      "size": 50085561,
+      "sha256": "e669911451c55404388c26855f66cff121b7e788e90c79e86c78ed115ee80e83"
+    },
+    "AirGena-osx-arm64.dmg": {
+      "platform": "mac-arm64",
+      "requirement": "macOS 12 a novější, Mac s čipem Apple (M1 a novější)",
+      "size": 52141724,
+      "sha256": "1112920a7d03ea675c87c50e82df4063a6305531a58378f51fb688d9c34400dc"
+    },
+    "AirGena-osx-x64.dmg": {
+      "platform": "mac-x64",
+      "requirement": "macOS 12 a novější, Mac s procesorem Intel",
+      "size": 54226384,
+      "sha256": "a087069324f8db699de6f87845e123e8ff6d593ac0529db2331c967ee02fbff4"
+    },
+    "AirGena-android.apk": {
+      "platform": "android",
+      "requirement": "Android 7.0 a novější",
+      "size": 44427381,
+      "sha256": "7bf1e10b8e14f874ab60f61433bec6e850ee6745e91dac193914f59ec23b6839"
+    },
+    "AirGena-linux-x64.tar.gz": {
+      "platform": "linux",
+      "requirement": "Linux (64bitový, x86-64)",
+      "size": 42257440,
+      "sha256": "d64fcfedc2db0184d538690c51c41297bf8bdcae4be9ffe6dc67f78d0ecb951e"
+    }
+  }
+}
