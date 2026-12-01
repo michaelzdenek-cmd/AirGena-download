@@ -1,47 +1,44 @@
 {
-  "version": "0.3.1",
-  "tag": "v0.3.1",
+  "version": "0.3.2",
+  "tag": "v0.3.2",
   "date": "2026-12-01",
   "repo": "michaelzdenek-cmd/AirGena-download",
   "notes": [
-    "Ikony obrázků v rodokmenu se při najetí myší zvětší a zbarví, ukáže se popis (např. „Křest 1852 · 2 obrázky“) a kurzor je ruka.",
-    "Název otevřeného souboru je v titulku okna místo „prohlížeč rodokmenu“; z horní lišty zmizela velká ikona s názvem.",
-    "Hledání, Seznam osob a Filtr jsou v horní liště vlevo, přímo nad panely, které otevírají.",
-    "Tlačítka Zpět a Výchozí osoba jsou vždy vidět: při otevřeném seznamu osob nebo filtru se posunou vedle panelu.",
-    "Zavírací křížek v rohu všech panelů a oken (seznam osob, filtr, nastavení, detail, tisk, .gdz, prohlížeč obrázků, list Více); Esc zavře i filtr, nastavení a detail.",
-    "Verze aplikace v okně O aplikaci (poslední položka nabídky, na telefonu dlaždice ve Více, na Macu v menu AirGena) a dole v Nastavení, s odkazem na stránku ke stažení.",
-    "Detail osoby se po zavření nastavení znovu ukáže, není potřeba znovu klepnout na osobu."
+    "Prohlížeč obrázků ukazuje vedle obrázku (na telefonu pod ním) doslovný přepis zápisu, překlad do moderní češtiny a pramen s klikatelnou adresou snímku (z OBJE: SOUR / DATA / TEXT, NOTE s LANG, PAGE).",
+    "Doplňky přepisovatele v hranatých závorkách jsou šedou kurzívou, text jde označit a tlačítkem Kopírovat zkopírovat celý.",
+    "Tlačítko Text (klávesa T) panel skryje a volba se pamatuje; velikost panelu jde měnit tažením dělicí čáry.",
+    "Ikonka obrázku s přepisem nebo překladem má v detailu osoby modrý štítek a v bublině začátek překladu."
   ],
   "files": {
     "AirGena-win-x64.exe": {
       "platform": "windows",
       "requirement": "Windows 10 a 11 (64bitové)",
-      "size": 49944312,
-      "sha256": "09bb8c7b1e18db45b599386b7d052b4e7e59ba70f96c3a5bf940e9d6465255c0"
+      "size": 49955175,
+      "sha256": "bf188de85affae218fef225af147c677ceaba7179d0b478279ff79bc9bd25642"
     },
     "AirGena-osx-arm64.dmg": {
       "platform": "mac-arm64",
       "requirement": "macOS 12 a novější, Mac s čipem Apple (M1 a novější)",
-      "size": 52217309,
-      "sha256": "e00f7d1a09be7884cef74c1126617cd25df66857938935175a6c2d6aad979c72"
+      "size": 52230962,
+      "sha256": "74841121ef54e17a1247f8cbd17c15254212ec2dc45c3d04983d2a94b756761f"
     },
     "AirGena-osx-x64.dmg": {
       "platform": "mac-x64",
       "requirement": "macOS 12 a novější, Mac s procesorem Intel",
-      "size": 54049491,
-      "sha256": "d1781df34c13c052a5a4a7f1eb8f585670c12903df85b4c9e988e9f1f723b95a"
+      "size": 54280270,
+      "sha256": "18b224731c67e310e57e6ff3ebdb3f05a2cb633e7ae0208e1a55bf5e9b2463ff"
     },
     "AirGena-android.apk": {
       "platform": "android",
       "requirement": "Android 7.0 a novější",
-      "size": 43553183,
-      "sha256": "cf7916205735fa4b4ce879770351fda4d5a80ac85da9d6bcbd0c15266f101905"
+      "size": 43667871,
+      "sha256": "cdcd591445c6923ea14fa2e813ea8e98dd74b9d78207f33094653743b722c9c2"
     },
     "AirGena-linux-x64.tar.gz": {
       "platform": "linux",
       "requirement": "Linux (64bitový, x86-64)",
-      "size": 42262990,
-      "sha256": "16ca3a7c1674144e1c9d53647d67ace6efa5ca4cc27d7c38aeda9d611aba9315"
+      "size": 42273851,
+      "sha256": "d610fe96545f004e5d83cdf80697389c03f489437eecda4f24c504e0bd328654"
     }
   }
 }
