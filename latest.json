@@ -1,48 +1,47 @@
 {
-  "version": "0.3.0",
-  "tag": "v0.3.0",
-  "date": "2026-11-29",
+  "version": "0.3.1",
+  "tag": "v0.3.1",
+  "date": "2026-12-01",
   "repo": "michaelzdenek-cmd/AirGena-download",
   "notes": [
-    "Rodokmeny ve formátu GEDCOM 7.0 a archivy GEDZIP (.gdz) s obrázky; GEDCOM 5.5.1 funguje dál beze změny.",
-    "Obrázky u událostí (výřezy matrik, fotografie) včetně výřezu stránky: v detailu osoby jako malé ikony se značkou události (* ~ ⚭ † ⚰), prohlížeč s listováním a celou stránkou.",
-    "Volitelně ikony událostí přímo v rodokmenu a ikona sňatku na manželské čáře.",
-    "Volitelně obrázky připojené k záznamům zdrojů jako ikonky u zdroje v detailu osoby.",
-    "Vytvoření .gdz s obrázky z GEDCOM 5.5.1, složky obrázků a mapovacího souboru .map; uložení zobrazených osob i jako .gdz.",
-    "Webové odkazy jsou klikatelné přímo v textu poznámek a zdrojů.",
-    "Poznámky s nadpisy ve stylu Markdownu (# Nadpis, ## Podnadpis) jsou v detailu sbalené na nejvyšší úroveň a rozbalují se klepnutím; tučný text je tučně.",
-    "Nová zelená ikona aplikace na všech systémech."
+    "Ikony obrázků v rodokmenu se při najetí myší zvětší a zbarví, ukáže se popis (např. „Křest 1852 · 2 obrázky“) a kurzor je ruka.",
+    "Název otevřeného souboru je v titulku okna místo „prohlížeč rodokmenu“; z horní lišty zmizela velká ikona s názvem.",
+    "Hledání, Seznam osob a Filtr jsou v horní liště vlevo, přímo nad panely, které otevírají.",
+    "Tlačítka Zpět a Výchozí osoba jsou vždy vidět: při otevřeném seznamu osob nebo filtru se posunou vedle panelu.",
+    "Zavírací křížek v rohu všech panelů a oken (seznam osob, filtr, nastavení, detail, tisk, .gdz, prohlížeč obrázků, list Více); Esc zavře i filtr, nastavení a detail.",
+    "Verze aplikace v okně O aplikaci (poslední položka nabídky, na telefonu dlaždice ve Více, na Macu v menu AirGena) a dole v Nastavení, s odkazem na stránku ke stažení.",
+    "Detail osoby se po zavření nastavení znovu ukáže, není potřeba znovu klepnout na osobu."
   ],
   "files": {
     "AirGena-win-x64.exe": {
       "platform": "windows",
       "requirement": "Windows 10 a 11 (64bitové)",
-      "size": 49939490,
-      "sha256": "0eec9e753449cc958d774d2960d4982df3896a48eca9f1e4dc9304b750fed527"
+      "size": 49944312,
+      "sha256": "09bb8c7b1e18db45b599386b7d052b4e7e59ba70f96c3a5bf940e9d6465255c0"
     },
     "AirGena-osx-arm64.dmg": {
       "platform": "mac-arm64",
       "requirement": "macOS 12 a novější, Mac s čipem Apple (M1 a novější)",
-      "size": 52222269,
-      "sha256": "2d87cb61ed6d1b20b2fef5fdf3e936811a6e347b7d5d0aaceb061daadaf1f868"
+      "size": 52217309,
+      "sha256": "e00f7d1a09be7884cef74c1126617cd25df66857938935175a6c2d6aad979c72"
     },
     "AirGena-osx-x64.dmg": {
       "platform": "mac-x64",
       "requirement": "macOS 12 a novější, Mac s procesorem Intel",
-      "size": 54042402,
-      "sha256": "287439078685f07809011283e337a460c3e8185ae3e150358d5e2461cc859819"
+      "size": 54049491,
+      "sha256": "d1781df34c13c052a5a4a7f1eb8f585670c12903df85b4c9e988e9f1f723b95a"
     },
     "AirGena-android.apk": {
       "platform": "android",
       "requirement": "Android 7.0 a novější",
-      "size": 43487647,
-      "sha256": "2c6f08650ad293b4985eea85d9d22e930fdc987aa7f0190d34411708e83f1154"
+      "size": 43553183,
+      "sha256": "cf7916205735fa4b4ce879770351fda4d5a80ac85da9d6bcbd0c15266f101905"
     },
     "AirGena-linux-x64.tar.gz": {
       "platform": "linux",
       "requirement": "Linux (64bitový, x86-64)",
-      "size": 42258049,
-      "sha256": "19749fcebb0f06ca7b70fd3deb68a1b0e9a27e72aebd09e5c85ca5088c7312f0"
+      "size": 42262990,
+      "sha256": "16ca3a7c1674144e1c9d53647d67ace6efa5ca4cc27d7c38aeda9d611aba9315"
     }
   }
 }
