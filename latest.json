@@ -1,44 +1,49 @@
 {
-  "version": "0.3.2",
-  "tag": "v0.3.2",
-  "date": "2026-12-01",
+  "version": "0.4.0",
+  "tag": "v0.4.0",
+  "date": "2026-12-04",
   "repo": "michaelzdenek-cmd/AirGena-download",
   "notes": [
-    "Prohlížeč obrázků ukazuje vedle obrázku (na telefonu pod ním) doslovný přepis zápisu, překlad do moderní češtiny a pramen s klikatelnou adresou snímku (z OBJE: SOUR / DATA / TEXT, NOTE s LANG, PAGE).",
-    "Doplňky přepisovatele v hranatých závorkách jsou šedou kurzívou, text jde označit a tlačítkem Kopírovat zkopírovat celý.",
-    "Tlačítko Text (klávesa T) panel skryje a volba se pamatuje; velikost panelu jde měnit tažením dělicí čáry.",
-    "Ikonka obrázku s přepisem nebo překladem má v detailu osoby modrý štítek a v bublině začátek překladu."
+    "Klik na osobu ji jen vybere a ukáže její detail, střed rodokmenu přepne až dvojklik (na telefonu dvojklepnutí) nebo Enter.",
+    "Nabídka na pravé tlačítko myši (na Macu i Ctrl+klik, na telefonu podržení prstu): Zobrazit jako střed, Nastavit jako výchozí osobu a přepínač Všichni předci / Jen otcovská linie / Jen mateřská linie.",
+    "Výchozí osobu (domeček) jde nastavit pro každý soubor zvlášť; pamatuje si ji aplikace, soubor GEDCOM se nemění. V Nastavení › Rodokmen jde vrátit na osobu s ID 1.",
+    "Okénko detailu jde přesunout tažením za titulek, u okraje se přichytí (Alt přichycení vypne) a poloha se pamatuje i po novém spuštění. Nikdy nezajede mimo okno, dvojklik na titulek ho vrátí vpravo nahoru.",
+    "Tlačítko Obnovit zobrazení vlevo vedle přepínače Rodokmen (F5, na telefonu ve Více) vrátí okénka a rodokmen do výchozího stavu, soubor nenačítá.",
+    "Znovu načíst soubor (Ctrl+R, v nabídce ☰ a ve Více) načte otevřený soubor znovu po úpravě v jiném programu; zobrazená osoba zůstane.",
+    "Obrázek stromu: generace 1–4 jsou vždy vodorovně, od 5. generace vždy natočené podle větve, bez ohledu na počet zobrazených generací. Vnitřní políčka mají dost místa i u nevyvážených větví.",
+    "Klávesové zkratky fungují i bez zaměřeného prvku (hned po spuštění, po přesunutí detailu).",
+    "Nové výchozí nastavení (platí pro novou instalaci, uložené nastavení zůstává): rodokmen 5 generací předků a 3 potomků, ikony událostí v rodokmenu zapnuté; obrázek stromu 5 generací bez prázdných větví, s korunou a 1 generací v nebi."
   ],
   "files": {
     "AirGena-win-x64.exe": {
       "platform": "windows",
       "requirement": "Windows 10 a 11 (64bitové)",
-      "size": 49955175,
-      "sha256": "bf188de85affae218fef225af147c677ceaba7179d0b478279ff79bc9bd25642"
+      "size": 49969326,
+      "sha256": "510f3c98aee701889b53ca6079229457013f6290c60c17661d696a0f627c05d5"
     },
     "AirGena-osx-arm64.dmg": {
       "platform": "mac-arm64",
       "requirement": "macOS 12 a novější, Mac s čipem Apple (M1 a novější)",
-      "size": 52230962,
-      "sha256": "74841121ef54e17a1247f8cbd17c15254212ec2dc45c3d04983d2a94b756761f"
+      "size": 52232859,
+      "sha256": "334a07f675b5bbaefb1ae737e74e000f1dea1888d38bb0db8b99256c20891304"
     },
     "AirGena-osx-x64.dmg": {
       "platform": "mac-x64",
       "requirement": "macOS 12 a novější, Mac s procesorem Intel",
-      "size": 54280270,
-      "sha256": "18b224731c67e310e57e6ff3ebdb3f05a2cb633e7ae0208e1a55bf5e9b2463ff"
+      "size": 54337248,
+      "sha256": "bb4b894b5045b55b51cf51cc6008b8c34e082a72deb35c981611e71e44ca0ea9"
     },
     "AirGena-android.apk": {
       "platform": "android",
       "requirement": "Android 7.0 a novější",
-      "size": 43667871,
-      "sha256": "cdcd591445c6923ea14fa2e813ea8e98dd74b9d78207f33094653743b722c9c2"
+      "size": 43848095,
+      "sha256": "06b02a8b8ca6a74e2fc91900bcc3b6b36bef7fca8380e5bebe0f4c33cec59f64"
     },
     "AirGena-linux-x64.tar.gz": {
       "platform": "linux",
       "requirement": "Linux (64bitový, x86-64)",
-      "size": 42273851,
-      "sha256": "d610fe96545f004e5d83cdf80697389c03f489437eecda4f24c504e0bd328654"
+      "size": 42287501,
+      "sha256": "c9832d661cc681bf5eab5b3205df7b78186451612ae6188e13e72070840bc71f"
     }
   }
 }
