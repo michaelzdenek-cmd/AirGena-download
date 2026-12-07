@@ -168,7 +168,8 @@
     <table>
       <thead><tr><th>Soubor</th><th class="req-col">Systém</th><th style="text-align:right">Velikost</th></tr></thead>
       <tbody id="files">
-        <tr data-file="AirGena-win-x64.exe"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-win-x64.exe">AirGena-win-x64.exe</a><small>Windows</small></td><td class="req-col">Windows 10 a 11 (64bitové)</td><td class="size"></td></tr>
+        <tr data-file="AirGena-win-x64.msi"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-win-x64.msi">AirGena-win-x64.msi</a><small>Windows, instalátor</small></td><td class="req-col">Windows 10 a 11 (64bitové)</td><td class="size"></td></tr>
+        <tr data-file="AirGena-win-x64.exe"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-win-x64.exe">AirGena-win-x64.exe</a><small>Windows, bez instalace</small></td><td class="req-col">Windows 10 a 11 (64bitové)</td><td class="size"></td></tr>
         <tr data-file="AirGena-osx-arm64.dmg"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-osx-arm64.dmg">AirGena-osx-arm64.dmg</a><small>macOS, čip Apple</small></td><td class="req-col">macOS 12 a novější, Mac s čipem Apple (M1 a novější)</td><td class="size"></td></tr>
         <tr data-file="AirGena-osx-x64.dmg"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-osx-x64.dmg">AirGena-osx-x64.dmg</a><small>macOS, Intel</small></td><td class="req-col">macOS 12 a novější, Mac s procesorem Intel</td><td class="size"></td></tr>
         <tr data-file="AirGena-android.apk"><td><a href="https://github.com/michaelzdenek-cmd/AirGena-download/releases/latest/download/AirGena-android.apk">AirGena-android.apk</a><small>Android</small></td><td class="req-col">Android 7.0 a novější</td><td class="size"></td></tr>
@@ -192,11 +193,15 @@
   var OS = {
     windows: {
       label: 'Windows', device: 'počítač', req: 'Windows 10 a 11 (64bitové)',
-      variants: [{ file: 'AirGena-win-x64.exe', label: 'Stáhnout pro Windows' }],
+      variants: [
+        { file: 'AirGena-win-x64.msi', label: 'Stáhnout instalátor pro Windows', sub: 'do Program Files, s nabídkou Start' },
+        { file: 'AirGena-win-x64.exe', label: 'Bez instalace', sub: 'jeden soubor, např. na plochu nebo flash disk' }
+      ],
       steps: [
-        'Stáhněte soubor a spusťte ho dvojklikem. Instalace není potřeba, aplikaci si můžete uložit kamkoli, třeba na plochu.',
-        'Windows může ukázat hlášení <b>„Systém Windows ochránil váš počítač“</b>, protože aplikace zatím není podepsaná. Klikněte na <b>Další informace</b> a pak <b>Přesto spustit</b>.',
-        'Soubor GEDCOM otevřete v aplikaci, nebo ho přetáhněte na ikonu AirGena.'
+        'Stáhněte instalátor a spusťte ho dvojklikem. Windows může ukázat hlášení <b>„Systém Windows ochránil váš počítač“</b>, protože aplikace zatím není podepsaná: klikněte na <b>Další informace</b> a pak <b>Přesto spustit</b>.',
+        'Instalátor nabídne složku (výchozí <b>C:\\Program Files\\AirGena</b>) a zaškrtávátko <b>Otevírat soubory .ged, .gedcom a .gdz v AirGeně</b>. Potvrďte instalaci (Windows se zeptá na oprávnění správce).',
+        'AirGenu spustíte z nabídky Start nebo dvojklikem na soubor rodokmenu. Odinstalace je v Nastavení › Aplikace.',
+        'Bez práv správce použijte verzi <b>Bez instalace</b>: stažený soubor stačí spustit, uložit ho můžete kamkoli.'
       ]
     },
     mac: {
@@ -209,7 +214,7 @@
       steps: [
         'Otevřete stažený soubor .dmg a přetáhněte AirGena do složky <b>Aplikace</b>.',
         'Při prvním spuštění macOS aplikaci zablokuje, protože zatím není ověřená u Applu. Otevřete <b>Nastavení systému → Soukromí a zabezpečení</b>, sjeďte dolů a u hlášky o AirGena klikněte na <b>Přesto otevřít</b>.',
-        'Potom už se AirGena spouští normálně z Aplikací nebo z Launchpadu.'
+        'Potom už se AirGena spouští normálně z Aplikací nebo z Launchpadu. Při prvním spuštění nabídne, že bude otevírat soubory .ged, .gedcom a .gdz dvojklikem ve Finderu.'
       ]
     },
     android: {
@@ -219,7 +224,8 @@
         'Stáhněte soubor v telefonu a otevřete ho z oznámení o stažení nebo ze složky Stažené soubory.',
         'Android se zeptá, jestli povolit instalaci z tohoto zdroje (např. z prohlížeče Chrome). Povolte ji a klepněte na <b>Instalovat</b>.',
         'Pokud Google Play Protect varuje před neznámou aplikací, zvolte <b>Přesto nainstalovat</b>. AirGena zatím není v Google Play.',
-        'Když instalace nové verze přes starší selže, starší verzi nejdřív odinstalujte.'
+        'Když instalace nové verze přes starší selže, starší verzi nejdřív odinstalujte.',
+        'Soubor rodokmenu z Gmailu, Disku nebo Souborů otevřete volbou <b>Otevřít v aplikaci › AirGena</b> (nebo <b>Sdílet › AirGena</b>).'
       ]
     },
     linux: {
