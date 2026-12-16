@@ -1,52 +1,49 @@
 {
-  "version": "0.5.0",
-  "tag": "v0.5.0",
-  "date": "2026-12-07",
+  "version": "0.5.1",
+  "tag": "v0.5.1",
+  "date": "2026-12-16",
   "repo": "michaelzdenek-cmd/AirGena-download",
   "notes": [
-    "Instalátor pro Windows (AirGena-win-x64.msi): v češtině, do C:\\Program Files\\AirGena nebo do zvolené složky, se zástupcem v nabídce Start a odinstalací v Nastavení › Aplikace. Verze bez instalace (.exe) zůstává.",
-    "Instalátor nabídne otevírání souborů .ged, .gedcom a .gdz v AirGeně (zaškrtávací políčko, jde vypnout). AirGena se objeví i v nabídce Otevřít v programu.",
-    "Na Macu se soubory rodokmenů otevírají dvojklikem z Finderu a přetažením na ikonu v Docku; při prvním spuštění aplikace nabídne, že se stane výchozí pro .ged, .gedcom a .gdz.",
-    "Na Androidu jde soubor rodokmenu otevřít z jiné aplikace (Soubory, Disk Google, příloha e-mailu) přes Otevřít v aplikaci nebo Sdílet.",
-    "Po spuštění se otevře naposledy otevřený soubor. Když není k dispozici, aplikace začne s prázdnou plochou s tlačítky Otevřít soubor, Zkusit znovu a Ukázka; ukázka se ukazuje jen při úplně prvním spuštění.",
-    "Nová položka Otevřít ukázku v nabídce ☰ (na telefonu dlaždice Ukázka ve Více) a v Nastavení oddíl Soubory rodokmenů s tlačítkem pro nastavení výchozí aplikace."
+    "Rodokmen umí ukázat všechny generace: u Předků i Potomků následuje za 10 ještě ∞ (ležatá osmička). Rodokmen pak pokračuje, dokud jsou v souboru předci či potomci; kolik generací to je, ukáže stavový řádek a bublina nad číselníkem.",
+    "Pojistka pro velké rodokmeny: když se předci opakují (sňatky mezi příbuznými) a políček by bylo přes 10 000, ukáže se tolik celých generací, kolik se vejde, a stavový řádek to napíše. Chybná data, kde je osoba sama sobě předkem, aplikaci nezacyklí.",
+    "Rodokmen s mnoha generacemi se rychleji překresluje: spojnice mimo obrazovku se nekreslí."
   ],
   "files": {
     "AirGena-win-x64.msi": {
       "platform": "windows",
       "requirement": "Windows 10 a 11 (64bitové), instalátor",
-      "size": 44466176,
-      "sha256": "50d95511599e7d06bd0a292bd0cf337abe5b5e939c098cad47e82a25d9422285"
+      "size": 44470272,
+      "sha256": "e1e20391f237188dcaa4fd0be5702e48748df82423ea0ecf7888118e1fa4f072"
     },
     "AirGena-win-x64.exe": {
       "platform": "windows",
       "requirement": "Windows 10 a 11 (64bitové), bez instalace",
-      "size": 49982813,
-      "sha256": "57422da38d4c9d735185a7945c6469dafdbc26ad67b4a7d90eb17a158c0006ac"
+      "size": 49986783,
+      "sha256": "64052e015826916382b0906e7bd43a846cebd7ef44cfe83355248d245b568cd4"
     },
     "AirGena-osx-arm64.dmg": {
       "platform": "mac-arm64",
       "requirement": "macOS 12 a novější, Mac s čipem Apple (M1 a novější)",
-      "size": 52260017,
-      "sha256": "a45af1e66e8380872fdd975c5c0be2204a0e8c3855e38c3a395512fcac64d44e"
+      "size": 52693797,
+      "sha256": "62c71fe9a606fbb540f3afe09cafc441c5aa56feea1ecd8bc0baf13c536d2a71"
     },
     "AirGena-osx-x64.dmg": {
       "platform": "mac-x64",
       "requirement": "macOS 12 a novější, Mac s procesorem Intel",
-      "size": 54230129,
-      "sha256": "3d3aef4869d754f3db2a12692f671b690db8575f39a559afa4637603f257f98c"
+      "size": 54264925,
+      "sha256": "a2c7d45c6a2f22012f7876bc7256098ceca2d5c29861ecbf4019c0a37d69a48f"
     },
     "AirGena-android.apk": {
       "platform": "android",
       "requirement": "Android 7.0 a novější",
-      "size": 43962976,
-      "sha256": "0d55d9a2baef7d5387f0b18d79b8bbe526090b00f0a7abba966bcaba5ef40007"
+      "size": 43991648,
+      "sha256": "958a201c7e94ca83dd181211e3e53bd47b116032fb8de488ad747348a6d73cda"
     },
     "AirGena-linux-x64.tar.gz": {
       "platform": "linux",
       "requirement": "Linux (64bitový, x86-64)",
-      "size": 42297619,
-      "sha256": "f4032593eec1e0407c1cf0d4d2a37d9461384cf2acce7728649cfe771ceb9892"
+      "size": 42315297,
+      "sha256": "5f38fa96935658f06f86bdd79a0e43fadfb47fc281dfa19216661b93d05bf84c"
     }
   }
 }
